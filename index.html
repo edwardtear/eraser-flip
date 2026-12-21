@@ -33,10 +33,11 @@ h1:focus,h2:focus{outline:none}
 .scr{display:none;flex-direction:column;min-height:100dvh;width:min(100%,520px);margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom))}
 .scr.on{display:flex;animation:enter .24s var(--ease)}
 @keyframes enter{from{opacity:0;transform:translateY(10px)}}
-.top{display:flex;align-items:center;gap:8px;min-height:48px;margin-bottom:6px}
-.back{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;transition:transform .12s var(--ease),background .15s}
-.back:active{transform:scale(.94)}
-.back svg{width:24px;height:24px}
+.top{position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:12px;margin:calc(-1*max(14px,env(safe-area-inset-top))) -18px 8px;padding:max(10px,env(safe-area-inset-top)) 18px 10px;background:var(--bg)}
+.back{display:inline-flex;align-items:center;gap:2px;height:44px;padding:0 16px 0 8px;border-radius:99px;flex:none;background:var(--sf);color:var(--fg);font:800 16px/1 Nunito,sans-serif;box-shadow:inset 0 0 0 2px var(--fg),0 3px 0 var(--fg);transition:transform .12s var(--ease),box-shadow .12s var(--ease)}
+.back:active{transform:translateY(2px);box-shadow:inset 0 0 0 2px var(--fg),0 1px 0 var(--fg)}
+.back svg{width:22px;height:22px}
+.topT{font-size:24px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .who{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14px;padding:4px 12px 4px 8px;border-radius:99px;background:var(--sf)}
 .who i{width:12px;height:12px;border-radius:50%}
 
@@ -53,9 +54,12 @@ h1:focus,h2:focus{outline:none}
 .dock .btn{width:100%}
 
 /* home */
-#home{justify-content:center;gap:14px}
+#home{gap:14px}
+#home .hero{margin-top:auto}#home>.txt{margin-bottom:auto}
+.homeBar{display:flex;justify-content:flex-end;margin-bottom:-6px}.homeBar .bal.big{min-height:44px;box-shadow:0 3px 0 var(--line)}
+.homeAct{display:grid;gap:12px;margin-top:4px}
 .hero{position:relative;padding:4vh 0 2vh}
-.logo{font-size:clamp(84px,27vw,132px);line-height:.86;color:var(--fg)}
+.logo{font-size:clamp(70px,21vw,112px);line-height:.86;color:var(--fg)}
 .logo span{display:block}
 .logo span+span{padding-left:.35em}
 
@@ -495,35 +499,68 @@ body{background-image:var(--doodle),linear-gradient(90deg,transparent 12px,var(-
 .seats .tm b{font:400 16px/1.1 'Lilita One',sans-serif}
 .seat{min-height:44px;border-radius:10px;background:var(--sf);font-weight:800;font-size:14px;text-align:left;padding:0 12px;border:2px solid transparent}
 .seat.bot{color:var(--mute);font-weight:700}.seat.sel{border-color:var(--fg)}.seat:disabled{cursor:default;opacity:1}
+/* main tab bar */
+#edCol{flex-wrap:nowrap;overflow-x:auto;padding:6px 6px 8px;margin:0 -6px;scrollbar-width:none}#edCol::-webkit-scrollbar{display:none}#edCol button{flex:none}
+.pinBtn{min-height:44px;font-size:15px;box-shadow:0 3px 0 var(--line)}.pinBtn .pin{position:static;transform:none}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;justify-content:center;gap:2px;background:var(--sf);box-shadow:0 -2px 0 var(--line);padding:6px 6px max(6px,env(safe-area-inset-bottom))}
+body.tabs .tabbar{display:flex}
+.tabbar button{position:relative;flex:1;max-width:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border-radius:14px;color:var(--mute);transition:background .15s,color .15s}
+.tabbar b{font-weight:800;font-size:11.5px;line-height:1.1;white-space:nowrap}
+.tabbar .ti{width:28px;height:28px;display:grid;place-items:center}.tabbar .ti svg{width:100%;height:auto;display:block}.tabbar .ti .coin{font-size:24px}
+.tabbar button[aria-current]{color:var(--fg);background:var(--sf2)}.tabbar button[aria-current] b{font-weight:900}
+.tabbar button:not([aria-current]) .ti{opacity:.75;filter:saturate(.6)}
+.badge{position:absolute;top:3px;left:calc(50% + 8px);min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font:800 11px/18px Nunito,sans-serif;font-style:normal;padding:0 5px}.badge:empty{display:none}
+body.tabs .scr{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+body.tabs .dock{bottom:calc(68px + env(safe-area-inset-bottom))}
+/* setup: your eraser strip */
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:31%;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 10px;margin:0 -2px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}.strip>.tl{scroll-snap-align:start}
+.strip .tl.add{min-height:0}
+.erNote{font-size:14px;color:var(--mute);margin:0 2px}.erNote b{color:var(--fg)}
+/* editor: one page */
+#edit .edHead{top:64px;margin:0 -18px;padding:4px 18px 8px}
+#edPv{grid-template-columns:44% minmax(0,1fr)}
+#edit .ed h3{margin:16px 0 6px}#edit .ed h3:first-child{margin-top:8px}
+#edArt[hidden]{display:none}#edSets{margin-bottom:2px}
+.more{margin-top:18px;background:var(--sf);border-radius:16px;padding:0 14px}
+.more summary{min-height:56px;display:flex;align-items:center;gap:8px;font:400 19px/1.1 'Lilita One',sans-serif;cursor:pointer;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary small{font:700 13px Nunito,sans-serif;color:var(--mute);flex:1}
+.more summary::after{content:'';width:10px;height:10px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg);margin:-4px 4px 0;transition:transform .2s var(--ease)}
+.more[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.more h4{font:800 14px Nunito,sans-serif;margin:6px 0 4px}.more[open]{padding-bottom:12px}
 </style>
 </head>
 <body>
 
+<nav class="tabbar" id="tabbar" aria-label="Main">
+  <button data-go="home"><span class="ti"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 6.5l16 9.5-16 9.5z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></span><b>Play</b></button>
+  <button data-go="case"><span class="ti"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="10" width="26" height="15" rx="7" fill="#3d6bff" stroke="currentColor" stroke-width="2.4"/><path d="M8 10.5h16" stroke="#ffd84d" stroke-width="2.4" stroke-dasharray="2.4 2.2"/><rect x="13" y="14" width="6" height="4" rx="1.5" fill="#ffd84d"/></svg></span><b>Pencil case</b></button>
+  <button data-go="ch"><span class="ti"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="5" fill="var(--sf)" stroke="currentColor" stroke-width="2.6"/><path d="M9 16.5l5 5L25 8" fill="none" stroke="var(--red)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Challenges</b><i class="badge" id="tabCh"></i></button>
+  <button data-go="league"><span class="ti" id="tabCrest"></span><b>League</b></button>
+  <button data-go="shop"><span class="ti"><i class="coin"></i></span><b>Shop</b></button>
+</nav>
 <section class="scr on" id="home" aria-labelledby="homeT">
+  <div class="homeBar"><button class="bal big" data-go="shop" aria-label="Your coins. Open the shop"><i class="coin"></i><span id="homeCoins">0</span></button></div>
   <div class="hero">
     <h1 class="logo" id="homeT" aria-label="Eraser Flip"><span>Eraser</span><span>Flip</span></h1>
     <button class="heroBtn" id="heroBtn" aria-label="Flick your eraser"><canvas id="heroEr" width="360" height="240"></canvas></button>
   </div>
-  <p class="tag">The school-desk game. Flick your eraser and land it on theirs.</p>
-  <button class="btn pri pulse playBtn" data-go="setup"><span>Play</span><small id="playSub"></small></button>
-  <button class="btn sec onlineBtn" data-go="online"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="9" r="3.2"/><circle cx="16.5" cy="9" r="3.2"/><path d="M2.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6M12.6 15.2c1-.6 2.4-.8 3.9-.8 2.7 0 4.9 1.6 5.5 4.6"/></svg>Play a friend online</button>
-  <div class="hub">
-    <button class="hubT" data-go="league"><span class="ic" id="homeCrest"></span><b>League</b><small id="homeRank"></small></button>
-    <button class="hubT" data-go="ch"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="5" fill="var(--sf)" stroke="currentColor" stroke-width="2.6"/><path d="M9 16.5l5 5L25 8" fill="none" stroke="var(--red)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Challenges</b><small id="homeCh"></small><span class="ticks" id="homeTicks" aria-hidden="true"></span></button>
-    <button class="hubT" data-go="shop"><span class="ic"><i class="coin"></i></span><b>Shop</b><small><span id="homeCoins">0</span> coins</small></button>
-    <button class="hubT" data-go="case"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="10" width="26" height="15" rx="7" fill="#3d6bff" stroke="currentColor" stroke-width="2.4"/><path d="M8 10.5h16" stroke="#ffd84d" stroke-width="2.4" stroke-dasharray="2.4 2.2"/><rect x="13" y="14" width="6" height="4" rx="1.5" fill="#ffd84d"/></svg></span><b>Pencil case</b><small id="homeCount"></small></button>
+  <p class="tag">Flick your eraser and land it on theirs.</p>
+  <div class="homeAct">
+    <button class="btn pri pulse playBtn" data-go="setup"><span>Play</span><small id="playSub"></small></button>
+    <button class="btn sec onlineBtn" data-go="online"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="9" r="3.2"/><circle cx="16.5" cy="9" r="3.2"/><path d="M2.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6M12.6 15.2c1-.6 2.4-.8 3.9-.8 2.7 0 4.9 1.6 5.5 4.6"/></svg>Play a friend online</button>
   </div>
   <button class="txt" data-sheet="how">How to play</button>
-  <p class="note">Your pencil case is saved in this browser.<br>Country flags from the flag-icons project (MIT licence).</p>
 </section>
 
 <section class="scr" id="setup" aria-labelledby="setupT">
   <div class="top"><button class="back" data-go="home" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
   <h2 id="setupT">New match</h2>
-  <p class="hint setupHint">You against the bot. Harder bots pay more coins.</p>
-  <div class="group" id="skillBox">
-    <h3>Bot skill</h3>
-    <div class="seg"><button data-diff="easy">Easy</button><button data-diff="normal">Normal</button><button data-diff="hard">Hard</button></div>
+  <div class="group">
+    <h3>Your eraser</h3>
+    <div class="strip" id="setupKit" role="group" aria-label="Your eraser"></div>
+    <p class="erNote" id="setupEr"></p>
   </div>
   <div class="group">
     <h3>Match</h3>
@@ -533,7 +570,12 @@ body{background-image:var(--doodle),linear-gradient(90deg,transparent 12px,var(-
       <button class="choice" data-match="team"><b>2 v 2 team match</b><span>You and a bot teammate against two bots. Knock out both rivals to win a round.</span></button>
     </div>
   </div>
-  <div class="dock"><button class="btn pri" data-go="pick">Pick erasers</button></div>
+  <div class="group" id="skillBox">
+    <h3>Bot skill</h3>
+    <div class="seg"><button data-diff="easy">Easy</button><button data-diff="normal">Normal</button><button data-diff="hard">Hard</button></div>
+    <p class="hint setupHint">Harder bots pay more coins.</p>
+  </div>
+  <div class="dock"><button class="btn pri" id="setupGo">Start match</button></div>
 </section>
 
 <section class="scr" id="pick" aria-labelledby="pickT">
@@ -547,8 +589,7 @@ body{background-image:var(--doodle),linear-gradient(90deg,transparent 12px,var(-
 </section>
 
 <section class="scr" id="case" aria-labelledby="caseT">
-  <div class="top"><button class="back" data-go="home" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
-  <h2 id="caseT">Pencil case</h2>
+    <h2 id="caseT">Pencil case</h2>
   <div class="seg tabs2" id="caseTabs" role="group" aria-label="Pencil case view"><button data-ctab="kit">My erasers <small id="kitN"></small></button><button data-ctab="col">Collection <small id="colN"></small></button></div>
   <div id="casePanKit">
     <div class="pouch"><div class="grid" id="kitGrid"></div></div>
@@ -565,19 +606,28 @@ body{background-image:var(--doodle),linear-gradient(90deg,transparent 12px,var(-
 </section>
 
 <section class="scr" id="edit" aria-labelledby="edT">
-  <div class="top"><button class="back" id="edBack" aria-label="Back to pencil case"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
-  <div class="edHead"><h2 id="edT">New eraser</h2><div id="edPv"></div><div class="edTabs" id="edTabs" role="group" aria-label="Layer to change"></div></div>
+  <div class="top"><button class="back" id="edBack" aria-label="Back to pencil case"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 class="topT" id="edT">New eraser</h2></div>
+  <div class="edHead"><div id="edPv"></div></div>
   <div class="ed">
-    <div class="pane" data-pane="shape"><div class="grid" id="edType" role="group" aria-label="Shape"></div><div class="shInfo" id="edShape"></div></div>
-    <div class="pane" data-pane="rub"><h3>Colour</h3><div class="sws" id="edCol" role="group" aria-label="Rubber colour"></div><h3>Texture</h3><div class="chips wrap" id="edTex" role="group" aria-label="Rubber texture"></div></div>
-    <div class="pane" data-pane="top"><div class="seg" id="edTop" role="group" aria-label="What goes on top"></div><div class="chips" id="edSets" role="group" aria-label="Print set"></div><div class="grid" id="edArt" role="group" aria-label="Top art"></div><p class="hint" id="edArtNote" hidden></p></div>
-    <div class="pane" data-pane="wear"><p class="hint">How used your eraser looks. Unlock more by playing.</p><div class="grid" id="edWear" role="group" aria-label="Wear"></div><div id="edFinW"><h3>Finish</h3><div class="chips wrap" id="edFin" role="group" aria-label="Finish"></div></div></div>
+    <h3>Picture</h3>
+    <div class="chips" id="edSets" role="group" aria-label="Picture set"></div>
+    <div class="strip" id="edArt" role="group" aria-label="Picture"></div>
+    <h3>Colour</h3>
+    <div class="sws" id="edCol" role="group" aria-label="Rubber colour"></div>
+    <h3>Shape</h3>
+    <div class="strip" id="edType" role="group" aria-label="Shape"></div>
+    <p class="erNote" id="edShape"></p>
+    <details class="more" id="edMore"><summary>More looks <small>Texture, wear and finish</small></summary>
+      <h4>Texture</h4><div class="chips wrap" id="edTex" role="group" aria-label="Rubber texture"></div>
+      <h4>Wear</h4><div class="strip" id="edWear" role="group" aria-label="Wear"></div>
+      <div id="edFinW"><h4>Finish</h4><div class="chips wrap" id="edFin" role="group" aria-label="Finish"></div></div>
+    </details>
   </div>
   <div class="dock"><button class="btn pri" id="edSave">Save to pencil case</button><p class="edMsg" id="edMsg"></p></div>
 </section>
 
 <section class="scr" id="league" aria-labelledby="lgT">
-  <div class="top"><button class="back" data-go="home" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+  <div class="top"><button class="bal big pinBtn" data-go="board"><i class="pin" style="--pc:#d23c3c"></i>Notice board</button></div>
   <h2 id="lgT"></h2>
   <p class="lgSub" id="lgSub"></p>
   <div class="rankCard" id="lgCard">
@@ -590,7 +640,7 @@ body{background-image:var(--doodle),linear-gradient(90deg,transparent 12px,var(-
   <p class="lgNote" id="lgNote"></p>
   <div class="ladW"><h3>Ranks</h3><div class="ladder" id="lgLadder"></div><p class="ladderLbl"><span>Newbie</span><span>Eraser Royalty</span></p></div>
   <div class="past" id="lgPast"></div>
-  <div class="dock"><div class="stack"><button class="btn pri pulse" id="lgPlay">Play a league match</button><button class="btn sec" data-go="board">Notice board</button></div></div>
+  <div class="dock"><button class="btn pri pulse" id="lgPlay">Play a league match</button></div>
 </section>
 
 <section class="scr" id="board" aria-labelledby="bdT">
@@ -654,7 +704,7 @@ body{background-image:var(--doodle),linear-gradient(90deg,transparent 12px,var(-
 </section>
 
 <section class="scr" id="ch" aria-labelledby="chT">
-  <div class="top"><button class="back" data-go="home" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="bal big" aria-label="Your coins"><i class="coin"></i><span id="chCoins">0</span></span></div>
+  <div class="top"><span class="bal big" aria-label="Your coins"><i class="coin"></i><span id="chCoins">0</span></span></div>
   <h2 id="chT">Challenges</h2>
   <p class="hint">Only matches against the bot count.</p>
   <div id="chWk"></div>
@@ -663,7 +713,7 @@ body{background-image:var(--doodle),linear-gradient(90deg,transparent 12px,var(-
 </section>
 
 <section class="scr" id="shop" aria-labelledby="shopT">
-  <div class="top"><button class="back" data-go="home" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="bal big" aria-label="Your coins"><i class="coin"></i><span id="shopCoins">0</span></span></div>
+  <div class="top"><span class="bal big" aria-label="Your coins"><i class="coin"></i><span id="shopCoins">0</span></span></div>
   <div class="shopH"><h2 id="shopT">Shop</h2><p id="shopTime"></p></div>
   <div id="shopFlag"></div>
   <h3 class="sub">Today's picks</h3>
@@ -1748,7 +1798,7 @@ function show(id){if(!['pick','battle','end'].includes(id))endLeague();if((NET.p
   if(scrId==='battle'&&id!=='battle'&&id!=='end'){clearT();phase='menu'}
   scrId=id;document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));
   if(id==='home')renderHome();else if(id==='setup')renderSetup();else if(id==='pick')renderPick();else if(id==='case')renderCase();else if(id==='shop')renderShop();else if(id==='edit')renderEdit();else if(id==='league')renderLeague();else if(id==='board')renderBoard();else if(id==='ch')renderCh();else if(id==='online')renderOnline();
-  if(id==='battle')requestAnimationFrame(fit);
+  if(id==='battle')requestAnimationFrame(fit);renderTabs(id);
   window.scrollTo(0,0);const h=document.querySelector(`#${id} h1,#${id} h2`);if(h&&id!=='home'){h.tabIndex=-1;h.focus({preventScroll:true})}}
 const layerText=p=>[TYPES[p.t].name+' shape',(p.c?CM[p.c][1]:'Classic')+' rubber'+(p.x&&p.x!=='plain'?', '+TEX[p.x].n.toLowerCase():''),isPrint(p.d)?DM[p.d].name+' print':isDood(p.d)?DD[p.d.slice(1)]+' pen doodle':'no top art',p.f?FIN[p.f].toLowerCase()+' finish':'',p.w?WEAR[p.w].n.toLowerCase():''].filter(Boolean).join(' · ')+'.';
 function statBars(T){return STATS.map(([n,f])=>`<div class="bar"><span>${n}</span><div class="trk"><span style="width:${Math.round(clamp(f(T),.06,1)*100)}%"></span></div></div>`).join('')}
@@ -1763,8 +1813,11 @@ function lockedTile(cn,id){const c=cn.getContext('2d'),T=TYPES[parse(id).t],k=cn
 function chips(el,cur,list){el.innerHTML=list.map(s=>`<button data-set="${s}" aria-pressed="${s===cur}">${s}</button>`).join('')}
 const sortIds=l=>[...l].sort((a,b)=>rarity(b)-rarity(a)||ALL.indexOf(a)-ALL.indexOf(b));
 
-function renderHome(){$('#homeCoins').textContent=coins;{const c=chToday(),n=c.list.filter(chDone).length;$('#homeCh').textContent=n===3?'All done today':`${n} of 3 done`;$('#homeTicks').innerHTML=c.list.map(x=>`<i class="${chDone(x)?'on':''}"></i>`).join('')}
-  $('#homeCount').textContent=`${kit.length} of ${KIT_MAX} erasers`;$('#homeCrest').innerHTML=crest(lg.me.tier);$('#homeRank').textContent=rankName(lg.me);
+const TABS=['home','case','ch','league','shop'];
+function renderTabs(id){const on=TABS.includes(id);document.body.classList.toggle('tabs',on);if(!on)return;
+  document.querySelectorAll('#tabbar button').forEach(b=>{if(b.dataset.go===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  const c=chToday(),left=3-c.list.filter(chDone).length;const bd=$('#tabCh');bd.textContent=left||'';bd.setAttribute('aria-label',left?`${left} left today`:'');$('#tabCrest').innerHTML=crest(lg.me.tier)}
+function renderHome(){$('#homeCoins').textContent=coins;
   $('#playSub').textContent=lastBox===today()?'Prize box opened today':'Win today for a free prize box';tile($('#heroEr'),cfg.p[0],COL[0])}
 document.querySelectorAll('.logo span').forEach((sp,k)=>{sp.setAttribute('aria-hidden','true');sp.innerHTML=[...sp.textContent].map((ch,i)=>`<i style="--i:${i+k*6}">${ch}</i>`).join('')});
 $('#heroBtn').addEventListener('click',()=>{const b=$('#heroBtn');b.classList.remove('flip');void b.offsetWidth;b.classList.add('flip');sfx.boing();
@@ -1772,9 +1825,13 @@ $('#heroBtn').addEventListener('click',()=>{const b=$('#heroBtn');b.classList.re
   setTimeout(()=>{b.classList.remove('flip');if(scrId==='home')tile($('#heroEr'),cfg.p[0],COL[0])},1700)});
 setInterval(()=>{if(scrId!=='home')return;tile($('#heroEr'),cfg.p[0],COL[0],'idle',true);setTimeout(()=>scrId==='home'&&tile($('#heroEr'),cfg.p[0],COL[0]),140)},3300);
 function renderSetup(){for(const k of['mode','diff','match'])document.querySelectorAll(`#setup [data-${k}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset[k]===cfg[k]));
-  $('#skillBox').hidden=false}
+  const k=kit.filter(canBuild);if(!k.includes(cfg.p[0]))cfg.p[0]=k[0]||cfg.p[0];
+  const st=$('#setupKit'),x=st.scrollLeft;st.innerHTML=k.map(id=>tileHTML(id,id===cfg.p[0])).join('')+'<button class="tl add" data-go="case"><b>+</b><span class="nm">Make or change</span></button>';
+  st.querySelectorAll('canvas').forEach(c=>tile(c,c.parentElement.dataset.id));st.scrollLeft=x;
+  const T=TYPES[parse(cfg.p[0]).t];$('#setupEr').innerHTML=`<b>${itemName(cfg.p[0])}</b> · ${T.name}. ${T.note}.`;
+  $('#skillBox').hidden=false;$('#setupGo').textContent=cfg.mode==='pvp'?'Pick erasers':'Start match'}
 function renderPick(){const kitOk=kit.filter(canBuild);const i=pickStep,pvp=cfg.mode==='pvp',w=$('#pickWho');
-  w.innerHTML=`<i></i>${pvp?'Player '+(i+1):'You'}`;w.style.cssText=i?'--pcol:#ffc83d;color:#1c2b7f':'--pcol:#3d6bff';
+  w.innerHTML=`<i></i>${pvp?'Player '+(i+1):'You'}`;$('#pickBack span').textContent=lgOpp?'League':'New match';w.style.cssText=i?'--pcol:#ffc83d;color:#1c2b7f':'--pcol:#3d6bff';
   $('#pickT').textContent=pvp?`Player ${i+1}, pick an eraser`:'Pick your eraser';
   $('#lockIn').textContent=lgOpp?'Start league match':pvp&&i===0?'Next: Player 2 picks':'Start match';
   const po=$('#pickOpp');po.hidden=!lgOpp;if(lgOpp)po.innerHTML=`<span class="kidm">${kidSVG(lgOpp.n)}</span><div><p>Your league opponent</p><b>${lgOpp.n}</b><p class="rk"><span class="crm">${crest(lgOpp.tier)}</span>${rankName(lgOpp)}</p></div>`;
@@ -1827,35 +1884,33 @@ function renderCase(){const own=ownedParts();$('#kitN').textContent=`${kit.lengt
   lk.querySelectorAll('.tl').forEach((b,i)=>lockedTile(b.querySelector('canvas'),nf[i].id))}
 /* ---------- eraser editor ---------- */
 let ed={i:-1,p:null,top:'print',ps:'',tab:'shape'};
-function openEditor(i,seed,tab){const id=i>=0?kit[i]:seed||'MY.classic..white';const p=parse(id);if(!p.c)p.c='white';if(!p.x)p.x='plain';
-  ed={i,p,top:isPrint(p.d)?'print':isDood(p.d)?'dood':'none',ps:isPrint(p.d)?DM[p.d].set:'',tab:tab||(i>=0?'top':seed&&seed[0]!=='-'?'top':'shape')};show('edit')}
+function openEditor(i,seed){const id=i>=0?kit[i]:seed||'MY.classic..white';const p=parse(id);if(!p.c)p.c='white';if(!p.x)p.x='plain';
+  ed={i,p,ps:isPrint(p.d)?DM[p.d].set:isDood(p.d)?'Pen doodles':'none'};$('#edMore').open=!!(p.w||p.f||p.x!=='plain');show('edit')}
+const centre=(row)=>{const on=row&&row.querySelector('[aria-pressed=true]');if(on)row.scrollLeft=on.offsetLeft-row.clientWidth/2+on.offsetWidth/2};
 function renderEdit(){const p=ed.p,id=mkId(p),T=TYPES[p.t],r=RAR[rarity(id)];$('#edT').textContent=ed.i>=0?'Edit eraser':'New eraser';
-  const top=isPrint(p.d)?DM[p.d].name:isDood(p.d)?DD[p.d.slice(1)]:'Plain',col=CM[p.c||'white'][1];
+  const col=CM[p.c||'white'][1];
   $('#edPv').innerHTML=`<canvas width="360" height="240"></canvas><div><h3>${itemName(id)}</h3><span class="rar" style="background:${r[1]}">${r[0]}</span><p>${T.name}, ${col.toLowerCase()} rubber${p.x&&p.x!=='plain'?' ('+TEX[p.x].n.toLowerCase()+')':''}${p.w?', '+WEAR[p.w].n.toLowerCase():''}</p></div>`;
   tile($('#edPv canvas'),id);PV={cv:$('#edPv canvas'),id,t0:PV&&PV.id===id?PV.t0:performance.now()};
-  $('#edTabs').innerHTML=[['shape','Shape',T.name],['rub','Rubber',col],['top','On top',top],['wear','Wear',WEAR[p.w||''].n]].map(([k,n,v])=>`<button data-etab="${k}" aria-pressed="${ed.tab===k}"><b>${n}</b><small>${v}</small></button>`).join('');
-  document.querySelectorAll('#edit .pane').forEach(x=>x.hidden=x.dataset.pane!==ed.tab);
   const ot=owns.t(),od=owns.d(),of=owns.f();
-  if(ed.tab==='shape'){const te=$('#edType');te.innerHTML=Object.keys(TYPES).map(t=>`<button class="tl" data-t="${t}" aria-pressed="${p.t===t}" ${ot.has(t)?'':'disabled'}><canvas width="184" height="123"></canvas><span class="nm">${TYPES[t].name}</span>${ot.has(t)?'':'<span class="lock">Not found yet</span>'}</button>`).join('');
-    te.querySelectorAll('.tl').forEach(b=>tile(b.querySelector('canvas'),mkId({...p,t:b.dataset.t})));
-    $('#edShape').innerHTML=`<h3>${T.name}</h3><p>${T.note}.</p>${statBars(T)}`}
-  if(ed.tab==='rub'){$('#edCol').innerHTML=COLS.map(([k,n,h])=>`<button data-c="${k}" style="--c:${h}" aria-label="${n}" aria-pressed="${p.c===k}"></button>`).join('');
-    $('#edTex').innerHTML=Object.entries(TEX).map(([k,v])=>`<button data-x="${k}" aria-pressed="${p.x===k}" ${texOpen(k)?'':'disabled'}>${v.n}${texOpen(k)?'':` · ${v.k-stats.played} more match${v.k-stats.played>1?'es':''}`}</button>`).join('')}
-  if(ed.tab==='top'){$('#edTop').innerHTML=[['print','Print'],['dood','Pen doodle'],['none','Plain']].map(([k,n])=>`<button data-top="${k}" aria-pressed="${ed.top===k}">${n}</button>`).join('');
-    const ag=$('#edArt');let arts=[];
-    const es=$('#edSets'),sets=PRINT_SETS.filter(x=>x!=='Pen doodles'&&artsIn(x).some(a=>od.has(a.id)));if(!sets.includes(ed.ps))ed.ps=sets[0]||'';
-    es.hidden=ed.top!=='print'||sets.length<2;es.innerHTML=sets.map(x=>`<button data-ps="${x}" aria-pressed="${x===ed.ps}">${x}</button>`).join('');{const on=es.querySelector('[aria-pressed=true]');if(on)es.scrollLeft=on.offsetLeft-es.clientWidth/2+on.offsetWidth/2}
-    if(ed.top==='print')arts=artsIn(ed.ps).filter(a=>od.has(a.id)).map(a=>({d:a.id,n:a.name}));else if(ed.top==='dood')arts=DOODLES.filter(([k])=>od.has('@'+k)).map(([k,n])=>({d:'@'+k,n}));
-    ag.hidden=!arts.length;ag.innerHTML=arts.map(a=>`<button class="tl" data-d="${a.d}" aria-pressed="${p.d===a.d}"><canvas width="184" height="123"></canvas><span class="nm">${a.n}</span></button>`).join('');
-    ag.querySelectorAll('.tl').forEach(b=>tile(b.querySelector('canvas'),mkId({...p,d:b.dataset.d})));
-    const nt=$('#edArtNote');nt.hidden=ed.top!=='none';nt.textContent='Just the rubber, nothing on top.'}
-  if(ed.tab==='wear'){const wg=$('#edWear');wg.innerHTML=Object.entries(WEAR).map(([k,v])=>`<button class="tl" data-w="${k}" aria-pressed="${(p.w||'')===k}" ${wearOpen(k)?'':'disabled'}><canvas width="184" height="123"></canvas><span class="nm">${v.n}</span>${wearOpen(k)?'':`<span class="lock">${wearLeft(k)}</span>`}</button>`).join('');
-    wg.querySelectorAll('.tl').forEach(b=>tile(b.querySelector('canvas'),mkId({...p,w:b.dataset.w})));
-    $('#edFin').innerHTML=`<button data-f="" aria-pressed="${!p.f}">None</button>`+Object.keys(FIN).filter(f=>of.has(f)).map(f=>`<button data-f="${f}" aria-pressed="${p.f===f}">${FIN[f]}</button>`).join('');$('#edFinW').hidden=!of.size&&!p.f}
+  /* picture: one row of sets, then the pictures in that set */
+  const sets=PRINT_SETS.filter(x=>artsIn(x).some(a=>od.has(a.id)));if(ed.ps!=='none'&&!sets.includes(ed.ps))ed.ps=sets[0]||'none';
+  const es=$('#edSets');es.innerHTML=[['none','None'],...sets.map(x=>[x,x])].map(([k,n])=>`<button data-ps="${k}" aria-pressed="${k===ed.ps}">${n}</button>`).join('');
+  const arts=ed.ps==='none'?[]:artsIn(ed.ps).filter(a=>od.has(a.id)),ag=$('#edArt');ag.hidden=!arts.length;
+  ag.innerHTML=arts.map(a=>`<button class="tl" data-d="${a.id}" aria-pressed="${p.d===a.id}"><canvas width="184" height="123"></canvas><span class="nm">${a.name}</span></button>`).join('');
+  ag.querySelectorAll('.tl').forEach(b=>tile(b.querySelector('canvas'),mkId({...p,d:b.dataset.d})));
+  $('#edCol').innerHTML=COLS.map(([k,n,h])=>`<button data-c="${k}" style="--c:${h}" aria-label="${n}" aria-pressed="${p.c===k}"></button>`).join('');
+  const te=$('#edType');te.innerHTML=Object.keys(TYPES).map(t=>`<button class="tl" data-t="${t}" aria-pressed="${p.t===t}" ${ot.has(t)?'':'disabled'}><canvas width="184" height="123"></canvas><span class="nm">${TYPES[t].name}</span>${ot.has(t)?'':'<span class="lock">Not found yet</span>'}</button>`).join('');
+  te.querySelectorAll('.tl').forEach(b=>tile(b.querySelector('canvas'),mkId({...p,t:b.dataset.t})));
+  $('#edShape').innerHTML=`<b>${T.name}.</b> ${T.note}.`;
+  $('#edTex').innerHTML=Object.entries(TEX).map(([k,v])=>`<button data-x="${k}" aria-pressed="${p.x===k}" ${texOpen(k)?'':'disabled'}>${v.n}${texOpen(k)?'':` · ${v.k-stats.played} more match${v.k-stats.played>1?'es':''}`}</button>`).join('');
+  const wg=$('#edWear');wg.innerHTML=Object.entries(WEAR).map(([k,v])=>`<button class="tl" data-w="${k}" aria-pressed="${(p.w||'')===k}" ${wearOpen(k)?'':'disabled'}><canvas width="184" height="123"></canvas><span class="nm">${v.n}</span>${wearOpen(k)?'':`<span class="lock">${wearLeft(k)}</span>`}</button>`).join('');
+  wg.querySelectorAll('.tl').forEach(b=>tile(b.querySelector('canvas'),mkId({...p,w:b.dataset.w})));
+  $('#edFin').innerHTML=`<button data-f="" aria-pressed="${!p.f}">None</button>`+Object.keys(FIN).filter(f=>of.has(f)).map(f=>`<button data-f="${f}" aria-pressed="${p.f===f}">${FIN[f]}</button>`).join('');$('#edFinW').hidden=!of.size&&!p.f;
   const full=ed.i<0&&kit.length>=KIT_MAX;$('#edSave').disabled=full;$('#edSave').textContent=ed.i>=0?'Save changes':'Save to pencil case';
   $('#edMsg').textContent=full?`Your pencil case is full (${KIT_MAX}). Remove an eraser first.`:''}
-function edSet(k,v){if(k==='top'){ed.top=v;if(v==='none')ed.p.d='-';else if(v==='dood'&&!isDood(ed.p.d)){const od=owns.d();ed.p.d=(DOODLES.map(x=>'@'+x[0]).find(x=>od.has(x)))||'-'}else if(v==='print'&&!isPrint(ed.p.d)){const od=owns.d();ed.p.d=(DESIGNS.find(d=>od.has(d.id))||DESIGNS[0]).id}}
-  else ed.p[k]=v;sfx.boing();const y=window.scrollY;renderEdit();window.scrollTo(0,y)}
+function edSet(k,v){ed.p[k]=v;sfx.boing();keepRows(renderEdit)}
+/* re-render without losing the page or row scroll positions */
+function keepRows(f){const y=window.scrollY,rows=[...document.querySelectorAll('#edit .strip,#edit .chips')].map(r=>[r.id,r.scrollLeft]);f();window.scrollTo(0,y);for(const[i,x]of rows){const r=$('#'+i);if(r)r.scrollLeft=x}}
 
 /* ---------- classmate portraits (chibi, ink + cel shading). ART[name]=url swaps in illustrated art. ---------- */
 const ART={};
@@ -2003,6 +2058,7 @@ const HOW=`<h2 id="shT">How to play</h2><ul class="how">
   <li>${SVG.flick}<div><b>Flick</b><span>Swipe through your eraser and it flips over in that direction. Faster goes further, and a slow, gentle swipe gives a short flip. On a standing eraser, a gentle swipe tips it over and a fast one does a high flip.</span></div></li>
   <li>${SVG.stand}<div><b>Stand up</b><span>Press and hold an edge. The far side lifts until it stands, and that ends your turn.</span></div></li></ul>
   <ul class="rules"><li>Land on any part of the other eraser to pin it.</li><li>Knock it off the desk to win the round too.</li><li>If yours falls off, the other player gets a free flip.</li><li>Every move, including standing it up, ends your turn.</li><li>Each move has a time limit: 10 seconds, or 5 in the rush. Run out and your turn passes.</li><li>In the 60-second rush, every pin scores and both erasers go back to the start.</li></ul>
+  <p class="note">Your pencil case is saved in this browser. Country flags from the flag-icons project (MIT licence).</p>
   <div class="stack"><button class="btn pri" data-close>Got it</button></div>`;
 function openSheet(kind,id){au();shFrom=document.activeElement;
   if(kind==='how')shBody.innerHTML=HOW;
@@ -2038,15 +2094,16 @@ sheet.addEventListener('click',ev=>{if(ev.target.classList.contains('scrim'))ret
   else if(a==='buy')buy(b.dataset.k)
   else if(a==='remove'){const i=+b.dataset.i,old=kit[i];kit.splice(i,1);cfg.p=cfg.p.map(x=>x===old?kit[0]:x);save();closeSheet(true);renderCase()}
   else if(a==='use'){cfg.p[0]=b.dataset.id;save();closeSheet(true);show('setup')}});
-document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;if(!sheet.hidden)closeSheet();else if(scrId==='battle'&&phase!=='over')openSheet('pause')});
+document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;if(!sheet.hidden)closeSheet();else if(scrId==='battle'&&phase!=='over')openSheet('pause');else{const bk=document.querySelector('.scr.on .back');if(bk)bk.click()}});
 
 /* ---------- screen controls ---------- */
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.closest('#sheet'))return;au();const ds=b.dataset;
   if(b.classList.contains('back')||ds.go==='home')sfx.back();else if(!b.dataset.id&&b.id!=='heroBtn'&&b.id!=='mys')sfx.ui();
   if(ds.go){if(ds.go==='pick')pickStep=0;save();show(ds.go);return}
   if(ds.sheet)return openSheet(ds.sheet);
+  if(b.closest('#setupKit')&&ds.id){cfg.p[0]=ds.id;save();sfx.boing();renderSetup();return}
   if(b.closest('#setup')){if(ds.mode)cfg.mode=ds.mode;else if(ds.diff)cfg.diff=ds.diff;else if(ds.match)cfg.match=ds.match;else return;save();renderSetup();return}
-  if(b.closest('#edit')){if(ds.etab){ed.tab=ds.etab;const y=window.scrollY;renderEdit();window.scrollTo(0,Math.min(y,$('#edit .ed').offsetTop));return}if(ds.ps){ed.ps=ds.ps;const y=window.scrollY;renderEdit();window.scrollTo(0,y);return}if(ds.t)return edSet('t',ds.t);if(ds.c)return edSet('c',ds.c);if(ds.x)return edSet('x',ds.x);if('w'in ds)return edSet('w',ds.w);if(ds.top)return edSet('top',ds.top);if(ds.d)return edSet('d',ds.d);if('f'in ds)return edSet('f',ds.f);return}
+  if(b.closest('#edit')){if(ds.ps){ed.ps=ds.ps;if(ds.ps==='none')ed.p.d='-';sfx.ui();keepRows(renderEdit);$('#edArt').scrollLeft=0;centre($('#edArt'));return}if(ds.t)return edSet('t',ds.t);if(ds.c)return edSet('c',ds.c);if(ds.x)return edSet('x',ds.x);if('w'in ds)return edSet('w',ds.w);if(ds.d)return edSet('d',ds.d);if('f'in ds)return edSet('f',ds.f);return}
   if(b.closest('#pick')){
     if(ds.id){cfg.p[pickStep]=ds.id;preview($('#pickPv'),ds.id,pickStep);const pc=$('#pickPv canvas');tile(pc,ds.id,COL[pickStep],'happy');pc.classList.add('pop');sfx.boing();
       b.parentElement.querySelectorAll('.tl').forEach(t=>t.setAttribute('aria-pressed',t===b));return}}
@@ -2054,16 +2111,18 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
   if(b.closest('#case')){if(ds.ctab){caseTab=ds.ctab;colSet='';renderCase();return}if('cset'in ds){const back=!ds.cset,prev=colSet;colSet=ds.cset;renderCase();window.scrollTo(0,0);const f=back?$(`#colList [data-cset="${prev}"]`):$('#colHead .crumb');if(f)f.focus({preventScroll:!back});return}
     if(ds.new)return openEditor(-1);if(ds.kit)return openSheet('item',ds.kit);if(ds.part)return openSheet('part',ds.part)}});
 $('#edBack').addEventListener('click',()=>show('case'));
+document.querySelectorAll('.back').forEach(b=>{const l=(b.getAttribute('aria-label')||'Back').replace(/^Back to /,'');b.insertAdjacentHTML('beforeend',`<span>${l[0].toUpperCase()+l.slice(1)}</span>`)});
 $('#edSave').addEventListener('click',()=>{const id=mkId(ed.p);if(!canBuild(id))return;
   if(ed.i>=0){const old=kit[ed.i];kit[ed.i]=id;cfg.p=cfg.p.map(x=>x===old?id:x)}else{if(kit.length>=KIT_MAX)return;kit.push(id)}
   save();sfx.reveal();caseTab='kit';show('case');flash('Saved to your pencil case',1200)});
 $('#pickBack').addEventListener('click',()=>{if(lgOpp)show('league');else if(pickStep>0){pickStep--;renderPick()}else show('setup')});
 $('#lgPlay').addEventListener('click',startLeague);
+$('#setupGo').addEventListener('click',()=>{save();if(cfg.mode==='pvp'){pickStep=0;show('pick')}else newMatch()});
 $('#lockIn').addEventListener('click',()=>{save();if(cfg.mode==='pvp'&&pickStep===0){pickStep=1;renderPick();window.scrollTo(0,0);$('#pickT').focus({preventScroll:true})}else newMatch()});
 $('#pauseBtn').addEventListener('click',()=>openSheet('pause'));
 $('#again').addEventListener('click',()=>{if(online())return askAgain();if(lgOpp)lgOpp=pickOpp();newMatch()});
 
-checkSeason();buildRound();hud();renderHome();if(home===null)setTimeout(()=>openSheet('home'),700);$('#loadmsg').textContent='';requestAnimationFrame(frame);
+checkSeason();buildRound();hud();renderHome();renderTabs('home');if(home===null)setTimeout(()=>openSheet('home'),700);$('#loadmsg').textContent='';requestAnimationFrame(frame);
 }
 }
 </script>
