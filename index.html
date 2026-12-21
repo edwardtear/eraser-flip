@@ -56,7 +56,7 @@ h1:focus,h2:focus{outline:none}
 /* home */
 #home{gap:14px}
 #home .hero{margin-top:auto}#home>.txt{margin-bottom:auto}
-.homeBar{display:flex;justify-content:flex-end;margin-bottom:-6px}.homeBar .bal.big{min-height:44px;box-shadow:0 3px 0 var(--line)}
+.homeBar{position:sticky;top:max(10px,env(safe-area-inset-top));z-index:5;display:flex;justify-content:flex-end;margin-bottom:-6px}.homeBar .bal.big{min-height:44px;box-shadow:0 3px 0 var(--line)}
 .homeAct{display:grid;gap:12px;margin-top:4px}
 .hero{position:relative;padding:4vh 0 2vh}
 .logo{font-size:clamp(70px,21vw,112px);line-height:.86;color:var(--fg)}
