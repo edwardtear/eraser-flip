@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem("eraserflip-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{color-scheme:light dark;
   --ink:#1c2b7f;--paper:#fffaf1;--yel:#ffc83d;--blue:#3d6bff;
@@ -56,7 +57,8 @@ h1:focus,h2:focus{outline:none}
 /* home */
 #home{gap:14px}
 #home .hero{margin-top:auto}#home>.txt{margin-bottom:auto}
-.homeBar{position:sticky;top:max(10px,env(safe-area-inset-top));z-index:5;display:flex;justify-content:flex-end;margin-bottom:-6px}.homeBar .bal.big{min-height:44px;box-shadow:0 3px 0 var(--line)}
+.homeBar{position:sticky;top:max(10px,env(safe-area-inset-top));z-index:5;display:flex;justify-content:space-between;align-items:center;margin-bottom:-6px}
+.gear{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--sf);box-shadow:0 3px 0 var(--line)}.gear svg{width:24px;height:24px}.gear:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}.homeBar .bal.big{min-height:44px;box-shadow:0 3px 0 var(--line)}
 .homeAct{display:grid;gap:12px;margin-top:4px}
 .hero{position:relative;padding:4vh 0 2vh}
 .logo{font-size:clamp(70px,21vw,112px);line-height:.86;color:var(--fg)}
@@ -242,12 +244,13 @@ h1:focus,h2:focus{outline:none}
 /* ---------- lively layer ---------- */
 :root{--doodle:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27240%27%20height%3D%27240%27%20fill%3D%27none%27%20stroke%3D%27rgba%2828%2C43%2C127%2C.11%29%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M40%2022l5%2011%2012%201-9%208%203%2012-11-6-11%206%203-12-9-8%2012-1z%27/%3E%3Cpath%20d%3D%27M170%2044c-6-8-18-2-14%208l14%2013%2014-13c4-10-8-16-14-8z%27/%3E%3Cg%20transform%3D%27rotate%28-15%20160%20150%29%27%3E%3Crect%20x%3D%27140%27%20y%3D%27137%27%20width%3D%2742%27%20height%3D%2726%27%20rx%3D%277%27/%3E%3Cpath%20d%3D%27M156%20137v26%27/%3E%3C/g%3E%3Cpath%20d%3D%27M28%20168l52-22%206%2012-52%2022zM28%20168l-8%2018%2014-6%27/%3E%3Cpath%20d%3D%27M104%2096c0-7%2011-7%2011%200s-15%209-15-2%2020-11%2020%202%27/%3E%3Cpath%20d%3D%27M214%20206v14m-7-7h14M96%20214v9m-4-4h9M222%2096l6%206m0-6l-6%206%27/%3E%3C/svg%3E")}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--doodle:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27240%27%20height%3D%27240%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C250%2C241%2C.07%29%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M40%2022l5%2011%2012%201-9%208%203%2012-11-6-11%206%203-12-9-8%2012-1z%27/%3E%3Cpath%20d%3D%27M170%2044c-6-8-18-2-14%208l14%2013%2014-13c4-10-8-16-14-8z%27/%3E%3Cg%20transform%3D%27rotate%28-15%20160%20150%29%27%3E%3Crect%20x%3D%27140%27%20y%3D%27137%27%20width%3D%2742%27%20height%3D%2726%27%20rx%3D%277%27/%3E%3Cpath%20d%3D%27M156%20137v26%27/%3E%3C/g%3E%3Cpath%20d%3D%27M28%20168l52-22%206%2012-52%2022zM28%20168l-8%2018%2014-6%27/%3E%3Cpath%20d%3D%27M104%2096c0-7%2011-7%2011%200s-15%209-15-2%2020-11%2020%202%27/%3E%3Cpath%20d%3D%27M214%20206v14m-7-7h14M96%20214v9m-4-4h9M222%2096l6%206m0-6l-6%206%27/%3E%3C/svg%3E")}}
+:root[data-theme=dark]{--doodle:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27240%27%20height%3D%27240%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C250%2C241%2C.07%29%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M40%2022l5%2011%2012%201-9%208%203%2012-11-6-11%206%203-12-9-8%2012-1z%27/%3E%3Cpath%20d%3D%27M170%2044c-6-8-18-2-14%208l14%2013%2014-13c4-10-8-16-14-8z%27/%3E%3Cg%20transform%3D%27rotate%28-15%20160%20150%29%27%3E%3Crect%20x%3D%27140%27%20y%3D%27137%27%20width%3D%2742%27%20height%3D%2726%27%20rx%3D%277%27/%3E%3Cpath%20d%3D%27M156%20137v26%27/%3E%3C/g%3E%3Cpath%20d%3D%27M28%20168l52-22%206%2012-52%2022zM28%20168l-8%2018%2014-6%27/%3E%3Cpath%20d%3D%27M104%2096c0-7%2011-7%2011%200s-15%209-15-2%2020-11%2020%202%27/%3E%3Cpath%20d%3D%27M214%20206v14m-7-7h14M96%20214v9m-4-4h9M222%2096l6%206m0-6l-6%206%27/%3E%3C/svg%3E")}
 /* exercise book: pen doodles over ruled lines and a red margin */
 body{background-image:var(--doodle),linear-gradient(90deg,transparent 12px,var(--margin) 12px 14px,transparent 14px),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);background-size:240px 240px,auto,auto;background-attachment:scroll,fixed,scroll;animation:drift 70s linear infinite}
 @keyframes drift{to{background-position:240px 480px,0 0,0 0}}
 .logo{color:#fffaf1;-webkit-text-stroke:13px var(--ink);paint-order:stroke fill;text-shadow:0 10px 0 var(--ink);letter-spacing:.01em}
 :root[data-theme=dark] .logo,.dk .logo{-webkit-text-stroke-color:#070b29;text-shadow:0 10px 0 #070b29}
-@media (prefers-color-scheme:dark){.logo{-webkit-text-stroke-color:#070b29;text-shadow:0 10px 0 #070b29}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo{-webkit-text-stroke-color:#070b29;text-shadow:0 10px 0 #070b29}}
 .logo i{font-style:normal;display:inline-block;animation:hop .8s var(--ease) both;animation-delay:calc(var(--i)*55ms + .15s)}
 .logo span+span i{color:var(--yel)}
 @keyframes hop{0%{transform:translateY(30px) scale(.6);opacity:0}45%{transform:translateY(-16px) rotate(-6deg);opacity:1}70%{transform:translateY(0) scale(1.1,.88)}100%{transform:none}}
@@ -502,7 +505,7 @@ body{background-image:var(--doodle),linear-gradient(90deg,transparent 12px,var(-
 /* main tab bar */
 #edCol{flex-wrap:nowrap;overflow-x:auto;padding:6px 6px 8px;margin:0 -6px;scrollbar-width:none}#edCol::-webkit-scrollbar{display:none}#edCol button{flex:none}
 .pinBtn{min-height:44px;font-size:15px;box-shadow:0 3px 0 var(--line)}.pinBtn .pin{position:static;transform:none}
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;justify-content:center;gap:2px;background:var(--sf);box-shadow:0 -2px 0 var(--line);padding:6px 6px max(6px,env(safe-area-inset-bottom))}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:none;justify-content:center;gap:2px;background:var(--sf);box-shadow:0 -2px 0 var(--line);padding:6px 6px max(6px,env(safe-area-inset-bottom))}
 body.tabs .tabbar{display:flex}
 .tabbar button{position:relative;flex:1;max-width:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border-radius:14px;color:var(--mute);transition:background .15s,color .15s}
 .tabbar b{font-weight:800;font-size:11.5px;line-height:1.1;white-space:nowrap}
@@ -541,7 +544,7 @@ body.tabs .dock{bottom:calc(68px + env(safe-area-inset-bottom))}
   <button data-go="shop"><span class="ti"><i class="coin"></i></span><b>Shop</b></button>
 </nav>
 <section class="scr on" id="home" aria-labelledby="homeT">
-  <div class="homeBar"><button class="bal big" data-go="shop" aria-label="Your coins. Open the shop"><i class="coin"></i><span id="homeCoins">0</span></button></div>
+  <div class="homeBar"><button class="gear" data-sheet="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="bal big" data-go="shop" aria-label="Your coins. Open the shop"><i class="coin"></i><span id="homeCoins">0</span></button></div>
   <div class="hero">
     <h1 class="logo" id="homeT" aria-label="Eraser Flip"><span>Eraser</span><span>Flip</span></h1>
     <button class="heroBtn" id="heroBtn" aria-label="Flick your eraser"><canvas id="heroEr" width="360" height="240"></canvas></button>
@@ -1813,6 +1816,7 @@ function lockedTile(cn,id){const c=cn.getContext('2d'),T=TYPES[parse(id).t],k=cn
 function chips(el,cur,list){el.innerHTML=list.map(s=>`<button data-set="${s}" aria-pressed="${s===cur}">${s}</button>`).join('')}
 const sortIds=l=>[...l].sort((a,b)=>rarity(b)-rarity(a)||ALL.indexOf(a)-ALL.indexOf(b));
 
+function setTheme(t){const r=document.documentElement;if(t==='light'||t==='dark')r.dataset.theme=t;else delete r.dataset.theme;try{t==='auto'?localStorage.removeItem('eraserflip-theme'):localStorage.setItem('eraserflip-theme',t)}catch(e){}renderHome();if(scrId==='home')tile($('#heroEr'),cfg.p[0],COL[0])}
 const TABS=['home','case','ch','league','shop'];
 function renderTabs(id){const on=TABS.includes(id);document.body.classList.toggle('tabs',on);if(!on)return;
   document.querySelectorAll('#tabbar button').forEach(b=>{if(b.dataset.go===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
@@ -2062,6 +2066,7 @@ const HOW=`<h2 id="shT">How to play</h2><ul class="how">
   <div class="stack"><button class="btn pri" data-close>Got it</button></div>`;
 function openSheet(kind,id){au();shFrom=document.activeElement;
   if(kind==='how')shBody.innerHTML=HOW;
+  else if(kind==='settings'){const t=document.documentElement.dataset.theme||'auto';shBody.innerHTML=`<h2 id="shT">Settings</h2><h3 style="margin:14px 0 8px">Theme</h3><div class="seg" role="group" aria-label="Theme">${[['auto','Auto'],['light','Light'],['dark','Dark']].map(([k,n])=>`<button data-act="theme" data-v="${k}" aria-pressed="${t===k}">${n}</button>`).join('')}</div><p style="color:var(--mute);font-size:14px;margin:8px 0 18px">Auto matches your phone's light or dark mode.</p><div class="stack"><button class="btn pri" data-close>Done</button></div>`}
   else if(kind==='pause'&&online()){shBody.innerHTML=`<h2 id="shT">Menu</h2><p style="color:var(--mute);margin-bottom:14px">Online matches don't pause. Your friend is still playing.</p><div class="stack"><button class="btn pri" data-close>Keep playing</button><button class="btn sec" data-act="how">How to play</button><button class="txt" data-act="quit">Leave match</button></div>`}
   else if(kind==='lost'){shBody.innerHTML=`<h2 id="shT">${id||'Your friend left'}</h2><p style="color:var(--mute);margin-bottom:16px">The online match has ended.</p><div class="stack"><button class="btn pri" data-act="quit">Back to home</button></div>`}
   else if(kind==='pause'){paused=true;swipe=null;if(anim&&phase==='aim'){setPose(anim,0);anim=null}
@@ -2093,6 +2098,7 @@ sheet.addEventListener('click',ev=>{if(ev.target.classList.contains('scrim'))ret
   else if(a==='make'){closeSheet(true);openEditor(-1,b.dataset.seed)}
   else if(a==='buy')buy(b.dataset.k)
   else if(a==='remove'){const i=+b.dataset.i,old=kit[i];kit.splice(i,1);cfg.p=cfg.p.map(x=>x===old?kit[0]:x);save();closeSheet(true);renderCase()}
+  else if(a==='theme'){setTheme(b.dataset.v);openSheet('settings')}
   else if(a==='use'){cfg.p[0]=b.dataset.id;save();closeSheet(true);show('setup')}});
 document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;if(!sheet.hidden)closeSheet();else if(scrId==='battle'&&phase!=='over')openSheet('pause');else{const bk=document.querySelector('.scr.on .back');if(bk)bk.click()}});
 
